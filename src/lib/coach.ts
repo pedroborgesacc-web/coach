@@ -1,6 +1,6 @@
-import { days, workouts, type Exercise } from '../data/plan'
+import { workouts, type Exercise } from '../data/plan'
 import type { Data } from '../store/store'
-import { addDays, dayIdOf, diffDays, fmtNum, itemKey, planWeek, weekStart } from './date'
+import { addDays, dayIdOf, diffDays, fmtNum, getDay, itemKey, planWeek, weekStart } from './date'
 import { bestSet } from './training'
 
 export const weekDates = (startDate: string, w: number) => {
@@ -39,7 +39,7 @@ export const avgProtein = (data: Data, dates: string[]) => {
   for (const d of dates) {
     const checks = data.checks[d]
     if (!checks?.length) continue
-    const day = days.find((x) => x.id === dayIdOf(d))!
+    const day = getDay(dayIdOf(d), d)
     const p = day.timeline.filter((i) => i.meal && checks.includes(itemKey(i.t, i.title))).reduce((t, i) => t + i.meal!.p, 0)
     if (p > 0) vals.push(p)
   }

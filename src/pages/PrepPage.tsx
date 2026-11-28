@@ -1,28 +1,25 @@
 import { useEffect, useRef } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { categories, mealPreps, shopping, swaps } from '../data/plan'
+import { categories, shopping, swaps, type DayId } from '../data/plan'
 import Check from '../components/Check'
 import { IconTimer } from '../components/Icons'
-import { dateForDay, fmtDate, fmtTime, todayISO, weekStart } from '../lib/date'
+import { DAY_IDS, dateForDay, fmtDate, fmtTime, getDay, mealPrepFor, todayISO, weekStart } from '../lib/date'
 import { beep, fmtClock, unlockAudio, useNow } from '../lib/hooks'
 import { useStore } from '../store/store'
 
 const ORANGE = categories.prep.color
-type Tab = 'sab' | 'qua' | 'compras'
-
 export default function PrepPage() {
   const p = useParams()
   const today = todayISO()
-  const tab: Tab = (p.tab as Tab) ?? (dateForDay('qua', today) === today ? 'qua' : 'sab')
-  const tabs: { id: Tab; label: string }[] = [
-    { id: 'sab', label: 'Sábado' },
-    { id: 'qua', label: 'Quarta' },
-    { id: 'compras', label: 'Compras' },
-  ]
+  // dias com meal prep nesta semana (o horário pode mudar de semana para semana)
+  const prepDays = DAY_IDS.filter((id) => mealPrepFor(id, dateForDay(id, today)))
+  const todayId = DAY_IDS.find((id) => dateForDay(id, today) === today)!
+  const tab = (p.tab as DayId | 'compras') ?? (prepDays.includes(todayId) ? todayId : prepDays[0] ?? 'compras')
+  const tabs = [...prepDays.map((id) => ({ id, label: getDay(id).name })), { id: 'compras', label: 'Compras' }]
   return (
     <div>
       <h1 className="h1">Meal prep e compras</h1>
-      <div className="mt-3 grid grid-cols-3 gap-1 rounded-xl bg-slate-100 p-1 dark:bg-slate-800">
+      <div className="mt-3 grid gap-1 rounded-xl bg-slate-100 p-1 dark:bg-slate-800" style={{ gridTemplateColumns: `repeat(${tabs.length}, minmax(0, 1fr))` }}>
         {tabs.map((t) => (
           <Link key={t.id} to={`/prep/${t.id}`} replace className={`rounded-lg py-2 text-center text-sm font-semibold ${tab === t.id ? 'bg-white shadow-sm dark:bg-slate-950' : 'muted'}`}>{t.label}</Link>
         ))}
@@ -32,9 +29,10 @@ export default function PrepPage() {
   )
 }
 
-function PrepSteps({ which }: { which: 'sab' | 'qua' }) {
-  const prep = mealPreps[which]
+function PrepSteps({ which }: { which: DayId }) {
   const date = dateForDay(which)
+  const prep = mealPrepFor(which, date)
+  if (!prep) return <p className="mt-4 muted">Sem meal prep neste dia.</p>
   const s = useStore()
   const now = useNow(1000)
   const checks = s.checks[date] ?? []

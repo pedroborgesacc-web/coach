@@ -14,8 +14,8 @@ export default function TrainingPage() {
   const params = useParams()
   const today = todayISO()
   const id = (params.id as DayId) ?? dayIdOf(today)
-  const day = getDay(id)
   const date = dateForDay(id, today)
+  const day = getDay(id, date)
   const w = workouts[day.workout]
   const s = useStore()
   const ws = weekState(date, s.startDate, s.deloadWeeks, s.readiness)
@@ -55,7 +55,7 @@ export default function TrainingPage() {
         )}
       </div>
 
-      {w.id === 'descanso' && <div className="card mt-3 text-center"><p className="text-lg font-semibold">Descanso total</p><p className="muted mt-1">Turno das 8h às 20h. Hoje o músculo cresce: come e dorme bem.</p></div>}
+      {w.id === 'descanso' && <div className="card mt-3 text-center"><p className="text-lg font-semibold">Descanso total</p><p className="muted mt-1">{day.type}. Hoje o músculo cresce: come e dorme bem.</p></div>}
       {w.id === 'corrida' && <RunCard date={date} sprints={ws.sprints} />}
 
       {w.exercises.length > 0 && (
@@ -75,6 +75,13 @@ export default function TrainingPage() {
               <ExerciseCard key={ex.id} ex={ex} date={date} ws={ws} sets={dayLog[ex.id]} />
             ))}
           </div>
+          {day.cardio && (
+            <div className="card mt-3 text-sm" style={{ borderColor: BLUE + '55' }}>
+              <div className="font-bold">Depois da força: cardio</div>
+              <p className="mt-1 muted">{day.cardio}</p>
+              <p className="mt-1 text-xs muted">Força primeiro, cardio depois: assim o cardio não tira força às séries. Zona 2 queima gordura sem roubar recuperação.</p>
+            </div>
+          )}
           <details className="card mt-3 text-sm">
             <summary className="cursor-pointer font-semibold">Regras de progressão</summary>
             <p className="mt-2 muted">{trainingRules.progression}</p>

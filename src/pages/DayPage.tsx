@@ -34,8 +34,8 @@ export default function DayPage() {
   const today = todayISO()
   const todayId = dayIdOf(today)
   const id = (params.id as DayId) ?? todayId
-  const day = getDay(id)
   const date = dateForDay(id, today)
+  const day = getDay(id, date)
   const isToday = date === today
   const s = useStore()
   const checks = s.checks[date] ?? []
@@ -152,7 +152,7 @@ export default function DayPage() {
                   </div>
                 )}
                 {toTraining && workout.exercises.length > 0 && <Link to={`/treino/${id}`} className="mt-1 inline-block text-sm font-semibold" style={{ color: cat.color }}>Abrir treino →</Link>}
-                {it.title.startsWith('Meal prep') && <Link to={`/prep/${id === 'qua' ? 'qua' : 'sab'}`} className="mt-1 inline-block text-sm font-semibold" style={{ color: cat.color }}>Abrir passos e temporizadores →</Link>}
+                {it.title.startsWith('Meal prep') && <Link to={`/prep/${id}`} className="mt-1 inline-block text-sm font-semibold" style={{ color: cat.color }}>Abrir passos e temporizadores →</Link>}
               </div>
               <Check checked={done} onChange={() => s.toggleCheck(date, key)} color={cat.color} label={it.title} />
             </li>
