@@ -3,7 +3,8 @@ import { categories, trainingRules, workouts, type DayId, type Exercise } from '
 import Check from '../components/Check'
 import DayStrip from '../components/DayStrip'
 import { dateForDay, dayIdOf, fmtDate, fmtShort, getDay, todayISO } from '../lib/date'
-import { fmtClock, unlockAudio } from '../lib/hooks'
+import { fmtClock, unlockAudio, useRefDate } from '../lib/hooks'
+import { useUi } from '../store/ui'
 import { doneSets, effectiveSets, fmtKg, lastSession, restFor, suggest, weekState, type WeekState } from '../lib/training'
 import { useRest } from '../store/rest'
 import { useStore, type SetLog } from '../store/store'
@@ -13,8 +14,10 @@ const BLUE = categories.treino.color
 export default function TrainingPage() {
   const params = useParams()
   const today = todayISO()
-  const id = (params.id as DayId) ?? dayIdOf(today)
-  const date = dateForDay(id, today)
+  const ref = useRefDate()
+  const off = useUi((x) => x.weekOffset)
+  const id = (params.id as DayId) ?? (off === 0 ? dayIdOf(today) : 'seg')
+  const date = dateForDay(id, ref)
   const day = getDay(id, date)
   const w = workouts[day.workout]
   const s = useStore()

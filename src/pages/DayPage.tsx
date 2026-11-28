@@ -6,7 +6,8 @@ import Check from '../components/Check'
 import DayStrip from '../components/DayStrip'
 import { IconDrop, IconMoon } from '../components/Icons'
 import { DAY_IDS, addDays, dateForDay, dayIdOf, fmtDate, fmtNum, fmtTime, getDay, itemKey, nowMin, planWeek, sleepDuration, todayISO, toMin } from '../lib/date'
-import { useNow } from '../lib/hooks'
+import { useNow, useRefDate } from '../lib/hooks'
+import { useUi } from '../store/ui'
 import { dayTotals } from '../lib/nutrition'
 import { useSwipe } from '../lib/swipe'
 import { weekState } from '../lib/training'
@@ -34,8 +35,11 @@ export default function DayPage() {
   useNow(30000)
   const today = todayISO()
   const todayId = dayIdOf(today)
-  const id = (params.id as DayId) ?? todayId
-  const date = dateForDay(id, today)
+  const ref = useRefDate()
+  const off = useUi((x) => x.weekOffset)
+  const setOff = useUi((x) => x.setWeekOffset)
+  const id = (params.id as DayId) ?? (off === 0 ? todayId : 'seg')
+  const date = dateForDay(id, ref)
   const day = getDay(id, date)
   const isToday = date === today
   const s = useStore()
@@ -82,7 +86,7 @@ export default function DayPage() {
             <div className="text-xs font-semibold uppercase tracking-wide text-blue-600 dark:text-blue-400">{isToday ? 'Hoje' : fmtDate(date)}{week >= 1 ? ` · Semana ${week}` : ''}</div>
             <h1 className="h1">{day.name}</h1>
           </div>
-          {!isToday && <Link to="/" replace className="btn-ghost">Ir para hoje</Link>}
+          {!isToday && <Link to="/" replace className="btn-ghost" onClick={() => setOff(0)}>Ir para hoje</Link>}
         </div>
         <DayStrip active={id} base="/dia" today={today} />
       </header>

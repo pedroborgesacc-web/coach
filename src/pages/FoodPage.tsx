@@ -5,7 +5,9 @@ import Bar from '../components/Bar'
 import Check from '../components/Check'
 import DayStrip from '../components/DayStrip'
 import PhotoMeal from '../components/PhotoMeal'
-import { DAY_IDS, dateForDay, dayIdOf, fmtDate, fmtTime, getDay, todayISO } from '../lib/date'
+import { DAY_IDS, dateForDay, dayIdOf, fmtDate, fmtTime, getDay, todayISO, weekStart } from '../lib/date'
+import { useRefDate } from '../lib/hooks'
+import { useUi } from '../store/ui'
 import { dayTargets, dayTotals, plannedMeals, type Macros } from '../lib/nutrition'
 import { kcalAdjust, useStore, type FoodEntry } from '../store/store'
 import { PrepTabs, Shopping } from './PrepPage'
@@ -88,8 +90,10 @@ function EntryCard({ e, date }: { e: FoodEntry; date: string }) {
 function DayFood() {
   const params = useParams()
   const today = todayISO()
-  const id = (params.id as DayId) ?? dayIdOf(today)
-  const date = dateForDay(id, today)
+  const ref = useRefDate()
+  const off = useUi((x) => x.weekOffset)
+  const id = (params.id as DayId) ?? (off === 0 ? dayIdOf(today) : 'seg')
+  const date = dateForDay(id, ref)
   const day = getDay(id, date)
   const checks = useStore((s) => s.checks[date]) ?? NONE
   const food = useStore((s) => s.food[date]) ?? NONE_FOOD
@@ -155,8 +159,9 @@ function DayFood() {
 function WeekFood() {
   const today = todayISO()
   const st = useStore()
+  const ref = useRefDate()
   const rows = DAY_IDS.map((id) => {
-    const date = dateForDay(id, today)
+    const date = dateForDay(id, ref)
     const day = getDay(id, date)
     const tt = dayTotals(day, st.checks[date], st.food[date])
     return { id, date, day, ...tt, target: dayTargets(day, kcalAdjust(st.adjustments, date)), past: date <= today }
@@ -168,7 +173,8 @@ function WeekFood() {
   return (
     <div className="mt-3 space-y-3">
       <section className="card">
-        <h2 className="text-lg font-bold">Esta semana</h2>
+        <DayStrip active={dayIdOf(ref)} base="/comida/dia" today={today} />
+        <h2 className="mt-3 text-lg font-bold">{ref === today ? 'Esta semana' : `Semana de ${fmtDate(weekStart(ref))}`}</h2>
         <p className="text-sm muted">Plano de cada dia e o que já registaste (marcado ou por foto).</p>
         <div className="mt-3 overflow-x-auto">
           <table className="w-full text-sm tabular-nums">

@@ -4,33 +4,49 @@ import { categories, shopping, swaps, type DayId } from '../data/plan'
 import Check from '../components/Check'
 import { IconTimer } from '../components/Icons'
 import { DAY_IDS, dateForDay, fmtDate, fmtTime, getDay, mealPrepFor, todayISO, weekStart } from '../lib/date'
-import { beep, fmtClock, unlockAudio, useNow } from '../lib/hooks'
+import { beep, fmtClock, unlockAudio, useNow, useRefDate } from '../lib/hooks'
+import { useUi } from '../store/ui'
+import { IconChevron } from '../components/Icons'
 import { useStore } from '../store/store'
 
 const ORANGE = categories.prep.color
+function WeekNav() {
+  const off = useUi((x) => x.weekOffset)
+  const setOff = useUi((x) => x.setWeekOffset)
+  const mon = weekStart(useRefDate())
+  return (
+    <>
+      <button className="grid h-8 w-8 place-items-center rounded-full muted" onClick={() => setOff(off - 1)} aria-label="Semana anterior"><IconChevron dir="left" width={18} height={18} /></button>
+      <button className="font-semibold text-slate-600 dark:text-slate-300" onClick={() => setOff(0)}>{off === 0 ? 'Esta semana' : off === 1 ? 'Próxima semana' : 'Semana'} · {fmtDate(mon)}{off !== 0 && <span className="ml-1 text-blue-600 dark:text-blue-400">(voltar)</span>}</button>
+      <button className="grid h-8 w-8 place-items-center rounded-full muted" onClick={() => setOff(off + 1)} aria-label="Semana seguinte"><IconChevron width={18} height={18} /></button>
+    </>
+  )
+}
+
 /** Separadores do meal prep da semana (dentro de Comida) */
 export function PrepTabs() {
   const p = useParams()
   const today = todayISO()
-  // dias com meal prep nesta semana (o horário pode mudar de semana para semana)
-  const prepDays = DAY_IDS.filter((id) => mealPrepFor(id, dateForDay(id, today)))
-  const todayId = DAY_IDS.find((id) => dateForDay(id, today) === today)!
-  const tab = (p.tab as DayId) ?? (prepDays.includes(todayId) ? todayId : prepDays[0])
-  if (!tab) return <p className="mt-4 muted">Sem meal prep esta semana.</p>
+  const ref = useRefDate()
+  // dias com meal prep na semana que se está a ver (o horário pode mudar de semana para semana)
+  const prepDays = DAY_IDS.filter((id) => mealPrepFor(id, dateForDay(id, ref)))
+  const todayId = DAY_IDS.find((id) => dateForDay(id, ref) === today)
+  const tab = (p.tab as DayId) ?? (todayId && prepDays.includes(todayId) ? todayId : prepDays[0])
+  if (!tab) return <div className="mt-3"><div className="mb-2 flex items-center justify-between text-xs"><WeekNav /></div><p className="muted">Sem meal prep nesta semana.</p></div>
   return (
     <div className="mt-3">
+      <div className="mb-2 flex items-center justify-between text-xs"><WeekNav /></div>
       <div className="grid gap-1 rounded-xl border border-slate-200 p-1 dark:border-slate-800" style={{ gridTemplateColumns: `repeat(${prepDays.length}, minmax(0, 1fr))` }}>
         {prepDays.map((id) => (
           <Link key={id} to={`/comida/prep/${id}`} replace className={`rounded-lg py-1.5 text-center text-sm font-semibold ${tab === id ? 'bg-orange-500 text-white' : 'muted'}`}>{getDay(id).name}</Link>
         ))}
       </div>
-      <PrepSteps which={tab} />
+      <PrepSteps which={tab} date={dateForDay(tab, ref)} />
     </div>
   )
 }
 
-function PrepSteps({ which }: { which: DayId }) {
-  const date = dateForDay(which)
+function PrepSteps({ which, date }: { which: DayId; date: string }) {
   const prep = mealPrepFor(which, date)
   const s = useStore()
   const now = useNow(1000)

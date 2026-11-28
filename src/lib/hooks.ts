@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 import { useStore } from '../store/store'
 import { useSync } from '../store/sync'
+import { useUi } from '../store/ui'
+import { addDays, todayISO } from './date'
 
 /** Re-renderiza a cada `ms` (relógio) */
 export function useNow(ms = 30000) {
@@ -70,4 +72,10 @@ export function unlockAudio() {
 export const fmtClock = (sec: number) => {
   const s = Math.max(0, Math.ceil(sec))
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`
+}
+
+/** Data de referência da semana que se está a ver */
+export function useRefDate() {
+  const off = useUi((s) => s.weekOffset)
+  return addDays(todayISO(), 7 * off)
 }
