@@ -3,9 +3,9 @@ import { IconChart, IconDumbbell, IconMore, IconPot, IconToday } from './Icons'
 
 const tabs = [
   { to: '/', label: 'Hoje', Icon: IconToday, match: (p: string) => p === '/' || p.startsWith('/dia') },
+  { to: '/comida', label: 'Comida', Icon: IconPot },
   { to: '/treino', label: 'Treino', Icon: IconDumbbell },
   { to: '/progresso', label: 'Progresso', Icon: IconChart },
-  { to: '/prep', label: 'Prep', Icon: IconPot },
   { to: '/mais', label: 'Mais', Icon: IconMore },
 ]
 

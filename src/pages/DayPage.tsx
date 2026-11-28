@@ -7,6 +7,7 @@ import DayStrip from '../components/DayStrip'
 import { IconDrop, IconMoon } from '../components/Icons'
 import { DAY_IDS, addDays, dateForDay, dayIdOf, fmtDate, fmtNum, fmtTime, getDay, itemKey, nowMin, planWeek, sleepDuration, todayISO, toMin } from '../lib/date'
 import { useNow } from '../lib/hooks'
+import { dayTotals } from '../lib/nutrition'
 import { useSwipe } from '../lib/swipe'
 import { weekState } from '../lib/training'
 import { kcalAdjust, useStore, type Readiness } from '../store/store'
@@ -45,11 +46,11 @@ export default function DayPage() {
   const kcalTarget = day.kcalTarget + kcalAdjust(s.adjustments, date)
   const workout = workouts[day.workout]
 
-  const meals = day.timeline.filter((i) => i.meal)
-  const eaten = meals.filter((i) => checks.includes(itemKey(i.t, i.title)))
-  const protein = eaten.reduce((t, i) => t + i.meal!.p, 0)
-  const kcal = eaten.reduce((t, i) => t + i.meal!.kcal, 0)
-  const planned = meals.reduce((t, i) => t + i.meal!.kcal, 0)
+  const food = s.food[date] ?? []
+  const totals = dayTotals(day, checks, food)
+  const protein = totals.eaten.p
+  const kcal = totals.eaten.kcal
+  const planned = Math.round(totals.planned.kcal)
 
   const active = useMemo(() => (isToday ? activeKeys(day.timeline, nowMin()) : new Set<string>()), [isToday, day, Math.floor(Date.now() / 60000)])
   const firstActive = [...active][0]
@@ -110,6 +111,9 @@ export default function DayPage() {
           </div>
         </div>
         <ReadinessPicker value={s.readiness[date]} onChange={(r) => s.setReadiness(date, r)} />
+        <Link to={id === dayIdOf(today) ? '/comida' : `/comida/dia/${id}`} className="flex items-center justify-between rounded-xl bg-green-50 px-3 py-2 text-sm font-semibold text-green-800 dark:bg-green-950 dark:text-green-200">
+          <span>Comida do dia: macros, fotos e registos</span><span>→</span>
+        </Link>
         {planned !== kcalTarget && (
           <p className="text-xs muted">Plano do dia ≈ {planned} kcal (estimativa){kcalAdjust(s.adjustments, date) ? ` · alvo inclui ajuste do coach de ${kcalAdjust(s.adjustments, date) > 0 ? '+' : ''}${kcalAdjust(s.adjustments, date)} kcal` : ''}</p>
         )}
@@ -142,6 +146,9 @@ export default function DayPage() {
               <div className="min-w-0 flex-1">
                 {isActive && <div className="mb-0.5 text-[10px] font-bold uppercase tracking-wider" style={{ color: cat.color }}>Agora</div>}
                 <div className={`text-[15px] font-semibold leading-snug ${done ? 'line-through' : ''}`}>{it.title}</div>
+                {it.meal && totals.replaced.has(key) && (
+                  <div className="mt-1 text-xs font-semibold text-green-700 dark:text-green-400">Registada: {food.find((e) => e.replaces === key)?.name}</div>
+                )}
                 {it.meal && (
                   <div className="mt-0.5 text-sm text-slate-600 dark:text-slate-300">
                     {it.meal.desc}
@@ -152,7 +159,7 @@ export default function DayPage() {
                   </div>
                 )}
                 {toTraining && workout.exercises.length > 0 && <Link to={`/treino/${id}`} className="mt-1 inline-block text-sm font-semibold" style={{ color: cat.color }}>Abrir treino →</Link>}
-                {it.title.startsWith('Meal prep') && <Link to={`/prep/${id}`} className="mt-1 inline-block text-sm font-semibold" style={{ color: cat.color }}>Abrir passos e temporizadores →</Link>}
+                {it.title.startsWith('Meal prep') && <Link to={`/comida/prep/${id}`} className="mt-1 inline-block text-sm font-semibold" style={{ color: cat.color }}>Abrir passos e temporizadores →</Link>}
               </div>
               <Check checked={done} onChange={() => s.toggleCheck(date, key)} color={cat.color} label={it.title} />
             </li>

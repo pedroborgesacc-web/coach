@@ -1,7 +1,8 @@
 import { workouts, type Exercise } from '../data/plan'
 import type { Data } from '../store/store'
-import { addDays, dayIdOf, diffDays, fmtNum, getDay, itemKey, planWeek, weekStart } from './date'
+import { addDays, dayIdOf, diffDays, fmtNum, getDay, planWeek, weekStart } from './date'
 import { bestSet } from './training'
+import { dayTotals } from './nutrition'
 
 export const weekDates = (startDate: string, w: number) => {
   const mon = addDays(weekStart(startDate), (w - 1) * 7)
@@ -38,9 +39,8 @@ export const avgProtein = (data: Data, dates: string[]) => {
   const vals: number[] = []
   for (const d of dates) {
     const checks = data.checks[d]
-    if (!checks?.length) continue
-    const day = getDay(dayIdOf(d), d)
-    const p = day.timeline.filter((i) => i.meal && checks.includes(itemKey(i.t, i.title))).reduce((t, i) => t + i.meal!.p, 0)
+    if (!checks?.length && !data.food?.[d]?.length) continue
+    const p = dayTotals(getDay(dayIdOf(d), d), checks, data.food?.[d]).eaten.p
     if (p > 0) vals.push(p)
   }
   return avg(vals)

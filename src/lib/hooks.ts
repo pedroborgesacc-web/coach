@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useStore } from '../store/store'
+import { useSync } from '../store/sync'
 
 /** Re-renderiza a cada `ms` (relógio) */
 export function useNow(ms = 30000) {
@@ -14,27 +15,26 @@ export function useNow(ms = 30000) {
 }
 
 export function useHydrated() {
-  const [h, setH] = useState(useStore.persist.hasHydrated())
-  useEffect(() => {
-    const unsub = useStore.persist.onFinishHydration(() => setH(true))
-    setH(useStore.persist.hasHydrated())
-    return unsub
-  }, [])
-  return h
+  return useSync((s) => s.hydrated)
 }
 
 export function useApplyTheme() {
   const theme = useStore((s) => s.theme)
   useEffect(() => {
+    const root = document.documentElement
     const mq = matchMedia('(prefers-color-scheme: dark)')
+    // dentro do Claude, o visualizador diz o tema em data-theme
     const apply = () => {
-      const dark = theme === 'dark' || (theme === 'auto' && mq.matches)
-      document.documentElement.classList.toggle('dark', dark)
+      const host = root.getAttribute('data-theme')
+      const dark = theme === 'dark' || (theme === 'auto' && (host ? host === 'dark' : mq.matches))
+      root.classList.toggle('dark', dark)
       document.querySelector('meta[name=theme-color]')?.setAttribute('content', dark ? '#0b1120' : '#f8fafc')
     }
     apply()
     mq.addEventListener('change', apply)
-    return () => mq.removeEventListener('change', apply)
+    const mo = new MutationObserver(apply)
+    mo.observe(root, { attributes: true, attributeFilter: ['data-theme'] })
+    return () => { mq.removeEventListener('change', apply); mo.disconnect() }
   }, [theme])
 }
 

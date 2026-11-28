@@ -8,23 +8,23 @@ import { beep, fmtClock, unlockAudio, useNow } from '../lib/hooks'
 import { useStore } from '../store/store'
 
 const ORANGE = categories.prep.color
-export default function PrepPage() {
+/** Separadores do meal prep da semana (dentro de Comida) */
+export function PrepTabs() {
   const p = useParams()
   const today = todayISO()
   // dias com meal prep nesta semana (o horário pode mudar de semana para semana)
   const prepDays = DAY_IDS.filter((id) => mealPrepFor(id, dateForDay(id, today)))
   const todayId = DAY_IDS.find((id) => dateForDay(id, today) === today)!
-  const tab = (p.tab as DayId | 'compras') ?? (prepDays.includes(todayId) ? todayId : prepDays[0] ?? 'compras')
-  const tabs = [...prepDays.map((id) => ({ id, label: getDay(id).name })), { id: 'compras', label: 'Compras' }]
+  const tab = (p.tab as DayId) ?? (prepDays.includes(todayId) ? todayId : prepDays[0])
+  if (!tab) return <p className="mt-4 muted">Sem meal prep esta semana.</p>
   return (
-    <div>
-      <h1 className="h1">Meal prep e compras</h1>
-      <div className="mt-3 grid gap-1 rounded-xl bg-slate-100 p-1 dark:bg-slate-800" style={{ gridTemplateColumns: `repeat(${tabs.length}, minmax(0, 1fr))` }}>
-        {tabs.map((t) => (
-          <Link key={t.id} to={`/prep/${t.id}`} replace className={`rounded-lg py-2 text-center text-sm font-semibold ${tab === t.id ? 'bg-white shadow-sm dark:bg-slate-950' : 'muted'}`}>{t.label}</Link>
+    <div className="mt-3">
+      <div className="grid gap-1 rounded-xl border border-slate-200 p-1 dark:border-slate-800" style={{ gridTemplateColumns: `repeat(${prepDays.length}, minmax(0, 1fr))` }}>
+        {prepDays.map((id) => (
+          <Link key={id} to={`/comida/prep/${id}`} replace className={`rounded-lg py-1.5 text-center text-sm font-semibold ${tab === id ? 'bg-orange-500 text-white' : 'muted'}`}>{getDay(id).name}</Link>
         ))}
       </div>
-      {tab === 'compras' ? <Shopping /> : <PrepSteps which={tab} />}
+      <PrepSteps which={tab} />
     </div>
   )
 }
@@ -32,7 +32,6 @@ export default function PrepPage() {
 function PrepSteps({ which }: { which: DayId }) {
   const date = dateForDay(which)
   const prep = mealPrepFor(which, date)
-  if (!prep) return <p className="mt-4 muted">Sem meal prep neste dia.</p>
   const s = useStore()
   const now = useNow(1000)
   const checks = s.checks[date] ?? []
@@ -45,6 +44,7 @@ function PrepSteps({ which }: { which: DayId }) {
       }
     }
   }, [now, s.prepTimers, date])
+  if (!prep) return <p className="mt-4 muted">Sem meal prep neste dia.</p>
 
   return (
     <div className="mt-4 space-y-2">
@@ -86,7 +86,7 @@ function PrepSteps({ which }: { which: DayId }) {
   )
 }
 
-function Shopping() {
+export function Shopping() {
   const s = useStore()
   const week = weekStart(todayISO())
   const done = s.shopping[week] ?? []

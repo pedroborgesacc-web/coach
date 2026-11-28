@@ -10,7 +10,7 @@ export type CategoryId = 'comida' | 'treino' | 'portugal' | 'turno' | 'prep' | '
 export type DayId = 'seg' | 'ter' | 'qua' | 'qui' | 'sex' | 'sab' | 'dom'
 export type WorkoutId = 'push' | 'pull' | 'corrida' | 'pernas' | 'upper' | 'lower' | 'descanso'
 
-export interface Meal { desc: string; p: number; kcal: number }
+export interface Meal { desc: string; p: number; kcal: number; c?: number; f?: number } // p proteína, c hidratos, f gordura (g)
 export interface TimelineItem {
   t: string
   end?: string
@@ -86,16 +86,16 @@ export const categories: Record<CategoryId, { label: string; color: string }> = 
 // ---------------------------------------------------------------------
 // Refeições repetidas (para não haver gralhas entre dias)
 const M = {
-  bananaCafe: { desc: 'Banana e café', p: 0, kcal: 110 },
-  oats: { desc: 'Overnight oats (200 g skyr, 1 scoop proteína, 50 g aveia, ½ banana), 2 ovos cozidos, 5 g creatina', p: 50, kcal: 620 },
-  almocoFrangoArroz: { desc: '180 g frango, 100 g arroz, legumes, 1 colher azeite', p: 45, kcal: 700 },
-  wrap: { desc: 'Wrap integral com 120 g frango, queijo fresco e alface', p: 35, kcal: 420 },
-  skyrBanana: { desc: '200 g skyr, 1 banana, 25 g amêndoas', p: 25, kcal: 385 },
-  ceia: { desc: '200 g cottage com 1 tangerina', p: 25, kcal: 240 },
-  ovosCasa: { desc: '3 ovos, 100 g claras, 1 bagel (de proteína se houver), ½ abacate, 1 fruta, 5 g creatina', p: 38, kcal: 730 },
-  chili: { desc: 'Chili de carne magra com 100 g arroz e legumes', p: 40, kcal: 680 },
-  lancheSkyr: { desc: 'Skyr, 40 g aveia, ½ banana, 1 scoop proteína, 1 colher manteiga de amendoim', p: 40, kcal: 520 },
-  salmao: { desc: '150 g salmão, 300 g batata, legumes', p: 35, kcal: 590 },
+  bananaCafe: { desc: 'Banana e café', p: 0, kcal: 110, c: 27, f: 0 },
+  oats: { desc: 'Overnight oats (200 g skyr, 1 scoop proteína, 50 g aveia, ½ banana), 2 ovos cozidos, 5 g creatina', p: 50, kcal: 620, c: 54, f: 15 },
+  almocoFrangoArroz: { desc: '180 g frango, 100 g arroz, legumes, 1 colher azeite', p: 45, kcal: 700, c: 86, f: 14 },
+  wrap: { desc: 'Wrap integral com 120 g frango, queijo fresco e alface', p: 35, kcal: 420, c: 34, f: 12 },
+  skyrBanana: { desc: '200 g skyr, 1 banana, 25 g amêndoas', p: 25, kcal: 385, c: 40, f: 13 },
+  ceia: { desc: '200 g cottage com 1 tangerina', p: 25, kcal: 240, c: 18, f: 4 },
+  ovosCasa: { desc: '3 ovos, 100 g claras, 1 bagel (de proteína se houver), ½ abacate, 1 fruta, 5 g creatina', p: 38, kcal: 730, c: 76, f: 32 },
+  chili: { desc: 'Chili de carne magra com 100 g arroz e legumes', p: 40, kcal: 680, c: 95, f: 12 },
+  lancheSkyr: { desc: 'Skyr, 40 g aveia, ½ banana, 1 scoop proteína, 1 colher manteiga de amendoim', p: 40, kcal: 520, c: 53, f: 11 },
+  salmao: { desc: '150 g salmão, 300 g batata, legumes', p: 35, kcal: 590, c: 57, f: 20 },
 }
 
 const prepNoiteTurno = [
@@ -211,11 +211,11 @@ const daysNov: Day[] = [
       { t: '12:45', title: 'Almoço', cat: 'comida', meal: M.almocoFrangoArroz },
       { t: '13:15', end: '15:00', title: 'Descanso: sesta de 20 min ou tempo livre', cat: 'sono' },
       { t: '15:00', end: '16:30', title: 'Bloco extra opcional de Portugal ou estudo', cat: 'portugal' },
-      { t: '15:30', title: 'Lanche', cat: 'comida', meal: { desc: 'Iogurte grego, 40 g aveia, 1 colher manteiga de amendoim', p: 20, kcal: 340 } },
+      { t: '15:30', title: 'Lanche', cat: 'comida', meal: { desc: 'Iogurte grego, 40 g aveia, 1 colher manteiga de amendoim', p: 20, kcal: 340, c: 30, f: 9 } },
       { t: '17:00', title: 'Jantar', cat: 'comida', meal: M.salmao },
       { t: '17:30', end: '17:50', title: 'Ir para o turno', cat: 'prep' },
       { t: '18:00', end: '22:00', title: 'Turno — beber 0,5 L de água', cat: 'turno' },
-      { t: '20:00', approx: true, title: 'Snack no turno', cat: 'comida', meal: { desc: '1 fruta e 25 g amêndoas', p: 5, kcal: 230 } },
+      { t: '20:00', approx: true, title: 'Snack no turno', cat: 'comida', meal: { desc: '1 fruta e 25 g amêndoas', p: 5, kcal: 230, c: 25, f: 13 } },
       { t: '22:00', end: '22:35', title: 'Carro para casa', cat: 'prep' },
       { t: '22:35', title: 'Ceia', cat: 'comida', meal: M.ceia },
       { t: '22:45', end: '23:05', title: 'Preparar sexta', cat: 'prep' },
@@ -230,7 +230,7 @@ const daysNov: Day[] = [
     sleep: { bed: '23:30', wake: '08:00' }, kcalTarget: 2600, water: '3 L (1 L no turno)',
     timeline: [
       ...manhaTurno('Upper'),
-      ...tardeTurno({ desc: '180 g frango, 350 g batata, legumes, 1 colher azeite', p: 45, kcal: 610 }),
+      ...tardeTurno({ desc: '180 g frango, 350 g batata, legumes, 1 colher azeite', p: 45, kcal: 610, c: 66, f: 14 }),
       { t: '22:45', end: '23:00', title: 'Preparar sábado', cat: 'prep' },
       { t: '23:00', title: 'Higiene, telemóvel fora do quarto, alarme 8:00', cat: 'sono' },
       { t: '23:30', title: 'Dormir', cat: 'sono' },
@@ -253,12 +253,12 @@ const daysNov: Day[] = [
       { t: '10:10', title: 'Duche', cat: 'prep' },
       { t: '10:30', title: 'Cozinhar e comer o pequeno-almoço', cat: 'comida', meal: M.ovosCasa },
       { t: '11:00', end: '13:00', title: 'Livre, ou Portugal se precisar', cat: 'portugal' },
-      { t: '13:00', title: 'Almoço', cat: 'comida', meal: { desc: '180 g bife magro, 100 g arroz, salada', p: 40, kcal: 620 } },
+      { t: '13:00', title: 'Almoço', cat: 'comida', meal: { desc: '180 g bife magro, 100 g arroz, salada', p: 40, kcal: 620, c: 80, f: 12 } },
       { t: '13:45', end: '14:45', title: 'Compras da semana', cat: 'prep' },
       { t: '15:00', end: '17:00', title: 'Meal prep para domingo, segunda e terça', cat: 'prep' },
       { t: '17:15', title: 'Lanche', cat: 'comida', meal: M.lancheSkyr },
       { t: '17:30', end: '20:00', title: 'Livre', cat: 'sono' },
-      { t: '20:00', title: 'Jantar', cat: 'comida', meal: { desc: '180 g frango do prep, 300 g batata, legumes', p: 40, kcal: 480 } },
+      { t: '20:00', title: 'Jantar', cat: 'comida', meal: { desc: '180 g frango do prep, 300 g batata, legumes', p: 40, kcal: 480, c: 57, f: 4 } },
       { t: '20:45', end: '21:15', title: 'Preparar domingo', cat: 'prep' },
       { t: '21:30', title: 'Ceia', cat: 'comida', meal: M.ceia },
       { t: '21:45', title: 'Higiene, telemóvel fora, alarme 6:15', cat: 'sono' },
@@ -279,15 +279,15 @@ const daysNov: Day[] = [
     sleep: { bed: '23:00', wake: '06:45' }, kcalTarget: 2400, water: '3 L (1,5 L no turno)',
     timeline: [
       { t: '06:15', title: 'Acordar (8h15 de sono), água', cat: 'sono' },
-      { t: '06:25', title: 'Cozinhar e comer o pequeno-almoço', cat: 'comida', meal: { desc: '4 ovos, 1 bagel (de proteína se houver), ½ abacate, 1 fruta, 5 g creatina', p: 33, kcal: 750 } },
+      { t: '06:25', title: 'Cozinhar e comer o pequeno-almoço', cat: 'comida', meal: { desc: '4 ovos, 1 bagel (de proteína se houver), ½ abacate, 1 fruta, 5 g creatina', p: 33, kcal: 750, c: 76, f: 35 } },
       { t: '06:50', title: 'Mala térmica com gelo, mochila e garrafa', cat: 'prep' },
       { t: '07:00', end: '07:40', title: 'Carro: áudio do exame ou podcast', cat: 'portugal' },
       { t: '08:00', end: '20:00', title: 'Turno — beber 1,5 L de água', cat: 'turno' },
-      { t: '11:00', approx: true, title: 'Refeição', cat: 'comida', meal: { desc: 'Bowl de chili com arroz e legumes', p: 40, kcal: 680 } },
+      { t: '11:00', approx: true, title: 'Refeição', cat: 'comida', meal: { desc: 'Bowl de chili com arroz e legumes', p: 40, kcal: 680, c: 95, f: 12 } },
       { t: '14:30', approx: true, title: 'Refeição', cat: 'comida', meal: M.wrap },
-      { t: '17:30', approx: true, title: 'Refeição', cat: 'comida', meal: { desc: '200 g skyr, 1 fruta, 25 g frutos secos', p: 25, kcal: 360 } },
+      { t: '17:30', approx: true, title: 'Refeição', cat: 'comida', meal: { desc: '200 g skyr, 1 fruta, 25 g frutos secos', p: 25, kcal: 360, c: 30, f: 13 } },
       { t: '20:00', end: '20:40', title: 'Carro para casa', cat: 'prep' },
-      { t: '20:45', title: 'Jantar, aquecer a caixa', cat: 'comida', meal: { desc: '180 g frango, 300 g batata, legumes', p: 40, kcal: 480 } },
+      { t: '20:45', title: 'Jantar, aquecer a caixa', cat: 'comida', meal: { desc: '180 g frango, 300 g batata, legumes', p: 40, kcal: 480, c: 57, f: 4 } },
       { t: '21:15', end: '21:35', title: 'Preparar segunda', cat: 'prep' },
       { t: '21:35', end: '22:45', title: 'Livre, sem ecrãs na última meia hora', cat: 'sono' },
       { t: '22:45', title: 'Higiene, alarme 6:45', cat: 'sono' },
@@ -463,48 +463,46 @@ export const reminders = [
 // =====================================================================
 
 const MD = {
-  cafe: { desc: 'Café e copo de água (banana no carro se tiveres fome)', p: 0, kcal: 5 },
-  banana: { desc: '1 banana', p: 1, kcal: 105 },
-  posFrango: { desc: '180 g frango, 100 g arroz, legumes, 1 colher azeite', p: 45, kcal: 700 },
-  posChili: { desc: 'Chili de carne magra com 100 g arroz e legumes', p: 40, kcal: 680 },
-  jantarSalmao: { desc: '150 g salmão, 300 g batata, legumes', p: 35, kcal: 590 },
-  jantarBife: { desc: '180 g beef strips na frigideira (10 min), 250 g batata-doce no micro-ondas, legumes', p: 40, kcal: 600 },
+  banana: { desc: '1 banana', p: 1, kcal: 105, c: 27, f: 0 },
+  posFrango: { desc: '180 g frango, 100 g arroz, legumes, 1 colher azeite', p: 45, kcal: 700, c: 86, f: 14 },
+  posChili: { desc: 'Chili de carne magra com 100 g arroz e legumes', p: 40, kcal: 680, c: 95, f: 12 },
+  jantarSalmao: { desc: '150 g salmão, 300 g batata, legumes', p: 35, kcal: 590, c: 57, f: 20 },
+  jantarBife: { desc: '180 g beef strips na frigideira (10 min), 250 g batata-doce no micro-ondas, legumes', p: 40, kcal: 600, c: 56, f: 12 },
 }
 
 const prepNoiteCedo = [
-  'Overnight oats no frigorífico',
-  '2 ovos cozidos',
-  'Caixa do pós-treino (do meal prep)',
-  'Wrap embrulhado em alumínio',
+  'Pequeno-almoço pronto: overnight oats + 2 ovos cozidos (comes ao chegar, às 5:45)',
+  'Creatina 5 g já misturada nos oats',
+  'Wrap embrulhado em alumínio (10:00)',
   'Banana para o pré-treino',
-  'Tudo na mala térmica no frigorífico e gelo no congelador',
+  'Caixa do pós-treino (do meal prep)',
+  'Tudo na mala térmica no frigorífico; gelo no congelador',
   'Mochila: roupa de treino, toalha, chinelos, desodorizante, auscultadores, carregador',
-  'Roupa de trabalho na cadeira e garrafa cheia',
+  'Roupa de trabalho pronta a vestir e garrafa cheia',
+  'Chaves, carteira e telemóvel a carregar junto à porta',
 ]
 
 /** Segunda, terça e quarta: turno 6:00–14:00 e treino logo a seguir */
 const diaCedo = (o: { treino: string; cardio: { t: string; end: string; title: string }; pos: Meal; jantar: Meal; jantarTitle: string; prepTitle: string }): TimelineItem[] => [
-  { t: '04:45', title: 'Acordar, copo de água, 5 min sem telemóvel', cat: 'sono' },
-  { t: '04:50', title: 'Casa de banho e roupa de trabalho', cat: 'prep' },
-  { t: '05:00', title: 'Café', cat: 'comida', meal: MD.cafe },
-  { t: '05:05', title: 'Mala térmica do frigorífico com gelo, mochila e garrafa', cat: 'prep' },
-  { t: '05:15', end: '05:55', title: 'Carro: chamadas para Portugal (10h15–10h55 em Lisboa) ou áudio do exame', cat: 'portugal' },
+  { t: '04:40', title: 'Acordar, água, dentes e vestir (roupa já preparada)', cat: 'sono' },
+  { t: '04:55', title: 'Mala térmica do frigorífico, mochila e garrafa (tudo pronto da véspera)', cat: 'prep' },
+  { t: '05:00', end: '05:45', title: 'Carro: chamadas para Portugal (10h–10h45 em Lisboa) ou áudio do exame', cat: 'portugal' },
+  { t: '05:45', title: 'Pequeno-almoço ao chegar, antes de abrir', cat: 'comida', meal: M.oats },
   { t: '06:00', end: '14:00', title: 'Turno no Gymage — beber 1 L de água', cat: 'turno' },
-  { t: '08:30', approx: true, title: 'Pequeno-almoço no intervalo', cat: 'comida', meal: M.oats },
-  { t: '11:30', approx: true, title: 'Refeição no turno', cat: 'comida', meal: M.wrap },
-  { t: '13:30', approx: true, title: 'Pré-treino', cat: 'comida', meal: MD.banana },
+  { t: '10:00', approx: true, title: 'Refeição no turno', cat: 'comida', meal: M.wrap },
+  { t: '13:15', approx: true, title: 'Pré-treino', cat: 'comida', meal: MD.banana },
   { t: '14:15', end: '15:20', title: `Treino ${o.treino} no Gymage`, cat: 'treino' },
   { t: o.cardio.t, end: o.cardio.end, title: o.cardio.title, cat: 'treino' },
-  { t: '15:45', end: '16:05', title: 'Duche e vestir', cat: 'prep' },
-  { t: '16:05', title: 'Almoço pós-treino, aquecido no staff', cat: 'comida', meal: o.pos },
-  { t: '16:25', end: '17:10', title: 'Carro para casa: áudio do exame ou podcast', cat: 'prep' },
+  { t: '15:40', end: '16:00', title: 'Duche e vestir', cat: 'prep' },
+  { t: '16:00', title: 'Almoço pós-treino, aquecido no staff', cat: 'comida', meal: o.pos },
+  { t: '16:20', end: '17:05', title: 'Carro para casa: áudio do exame ou podcast', cat: 'prep' },
   { t: '17:15', end: '18:30', title: 'Estudo do exame, Instagram ou emails de Portugal', cat: 'portugal' },
   { t: '18:30', title: o.jantarTitle, cat: 'comida', meal: o.jantar },
-  { t: '19:00', end: '20:15', title: 'Livre', cat: 'sono' },
-  { t: '20:15', end: '20:40', title: o.prepTitle, cat: 'prep' },
-  { t: '20:40', title: 'Ceia', cat: 'comida', meal: M.ceia },
-  { t: '21:00', title: 'Higiene, telemóvel fora do quarto, alarme 4:45', cat: 'sono' },
-  { t: '21:30', title: 'Dormir', cat: 'sono' },
+  { t: '19:00', end: '20:00', title: 'Livre', cat: 'sono' },
+  { t: '20:00', end: '20:30', title: o.prepTitle, cat: 'prep' },
+  { t: '20:30', title: 'Ceia', cat: 'comida', meal: M.ceia },
+  { t: '20:45', title: 'Higiene, telemóvel fora do quarto, alarme 4:40', cat: 'sono' },
+  { t: '21:15', title: 'Dormir', cat: 'sono' },
 ]
 
 const z2 = { t: '15:20', end: '15:40', title: 'Cardio zona 2: 20 min passadeira inclinada ou bicicleta (dá para falar)' }
@@ -513,7 +511,7 @@ const daysDez: Day[] = [
   {
     id: 'seg', name: 'Segunda', short: 'Seg',
     type: 'Turno 6h–14h', shift: '06:00–14:00', workout: 'push',
-    sleep: { bed: '21:30', wake: '04:45' }, kcalTarget: 2600, water: '3 L (1 L no turno)',
+    sleep: { bed: '21:15', wake: '04:40' }, kcalTarget: 2600, water: '3 L (1 L no turno)',
     cardio: '20 min em zona 2 depois da força (passadeira inclinada 10–12 % a 5–6 km/h, ou bicicleta). Ritmo em que consegues falar.',
     timeline: diaCedo({ treino: 'Push', cardio: z2, pos: MD.posFrango, jantar: MD.jantarSalmao, jantarTitle: 'Jantar: salmão do prep, aquecer', prepTitle: 'Preparar terça' }),
     prepTitle: 'Preparar para terça', prepTomorrow: prepNoiteCedo,
@@ -521,7 +519,7 @@ const daysDez: Day[] = [
   {
     id: 'ter', name: 'Terça', short: 'Ter',
     type: 'Turno 6h–14h', shift: '06:00–14:00', workout: 'pull',
-    sleep: { bed: '21:30', wake: '04:45' }, kcalTarget: 2600, water: '3 L (1 L no turno)',
+    sleep: { bed: '21:15', wake: '04:40' }, kcalTarget: 2600, water: '3 L (1 L no turno)',
     cardio: '20 min em zona 2 depois da força (passadeira inclinada ou bicicleta).',
     timeline: diaCedo({ treino: 'Pull', cardio: z2, pos: MD.posChili, jantar: MD.jantarSalmao, jantarTitle: 'Jantar: salmão do prep, aquecer', prepTitle: 'Preparar quarta' }),
     prepTitle: 'Preparar para quarta', prepTomorrow: prepNoiteCedo,
@@ -529,14 +527,14 @@ const daysDez: Day[] = [
   {
     id: 'qua', name: 'Quarta', short: 'Qua',
     type: 'Turno 6h–14h', shift: '06:00–14:00', workout: 'pernas',
-    sleep: { bed: '21:30', wake: '04:45' }, kcalTarget: 2600, water: '3 L (1 L no turno)',
+    sleep: { bed: '21:15', wake: '04:40' }, kcalTarget: 2600, water: '3 L (1 L no turno)',
     cardio: 'Dia de pernas: só 10 min de caminhada leve para soltar. Sem corrida.',
     timeline: diaCedo({ treino: 'Pernas', cardio: { t: '15:20', end: '15:30', title: 'Caminhada leve 10 min (sem corrida a seguir às pernas)' }, pos: MD.posChili, jantar: MD.jantarBife, jantarTitle: 'Jantar: beef strips feitos na hora', prepTitle: 'Preparar quinta' }),
     prepTitle: 'Preparar para quinta',
     prepTomorrow: [
       'Passar a caixa de chili congelada no domingo para o frigorífico (pós-treino de quinta)',
       'Passar o salmão do congelador para o frigorífico (meal prep de quinta)',
-      'Overnight oats e 2 ovos cozidos',
+      'Pequeno-almoço pronto: overnight oats (com a creatina) + 2 ovos cozidos',
       'Banana para o pré-treino',
       'Mala térmica no frigorífico, gelo no congelador',
       'Mochila com roupa de treino; roupa de trabalho na cadeira',
@@ -549,13 +547,11 @@ const daysDez: Day[] = [
     sleep: { bed: '22:15', wake: '06:30' }, kcalTarget: 2600, water: '3 L (0,5 L no turno)',
     cardio: '20 min em zona 2 depois da força (passadeira inclinada ou bicicleta).',
     timeline: [
-      { t: '04:45', title: 'Acordar, copo de água, 5 min sem telemóvel', cat: 'sono' },
-      { t: '04:50', title: 'Casa de banho e roupa de trabalho', cat: 'prep' },
-      { t: '05:00', title: 'Café', cat: 'comida', meal: MD.cafe },
-      { t: '05:05', title: 'Mala térmica com gelo, mochila e garrafa', cat: 'prep' },
-      { t: '05:15', end: '05:55', title: 'Carro: chamadas para Portugal (10h15–10h55 em Lisboa) ou áudio do exame', cat: 'portugal' },
+      { t: '04:40', title: 'Acordar, água, dentes e vestir (roupa já preparada)', cat: 'sono' },
+      { t: '04:55', title: 'Mala térmica do frigorífico, mochila e garrafa (tudo pronto da véspera)', cat: 'prep' },
+      { t: '05:00', end: '05:45', title: 'Carro: chamadas para Portugal (10h–10h45 em Lisboa) ou áudio do exame', cat: 'portugal' },
+      { t: '05:45', title: 'Pequeno-almoço ao chegar, antes de abrir', cat: 'comida', meal: M.oats },
       { t: '06:00', end: '10:00', title: 'Turno — beber 0,5 L de água', cat: 'turno' },
-      { t: '08:00', approx: true, title: 'Pequeno-almoço no intervalo', cat: 'comida', meal: M.oats },
       { t: '09:45', approx: true, title: 'Pré-treino', cat: 'comida', meal: MD.banana },
       { t: '10:15', end: '11:20', title: 'Treino Upper no Gymage', cat: 'treino' },
       { t: '11:20', end: '11:40', title: z2.title, cat: 'treino' },
@@ -592,10 +588,10 @@ const daysDez: Day[] = [
       { t: '08:10', title: 'Duche', cat: 'prep' },
       { t: '08:30', title: 'Cozinhar e comer o pequeno-almoço', cat: 'comida', meal: M.ovosCasa },
       { t: '09:00', end: '13:00', title: 'Portugal: clientes, chamadas e equipa (14h–18h em Lisboa)', cat: 'portugal' },
-      { t: '13:00', title: 'Almoço: frango do prep', cat: 'comida', meal: { desc: '180 g frango, 350 g batata, legumes, 1 colher azeite', p: 45, kcal: 610 } },
+      { t: '13:00', title: 'Almoço: frango do prep', cat: 'comida', meal: { desc: '180 g frango, 350 g batata, legumes, 1 colher azeite', p: 45, kcal: 610, c: 66, f: 14 } },
       { t: '13:45', end: '15:00', title: 'Estudo do exame ou conteúdo para o Instagram', cat: 'portugal' },
       { t: '15:00', end: '19:30', title: 'Livre', cat: 'sono' },
-      { t: '17:00', title: 'Lanche', cat: 'comida', meal: { desc: 'Iogurte grego, 40 g aveia, 1 colher manteiga de amendoim', p: 20, kcal: 340 } },
+      { t: '17:00', title: 'Lanche', cat: 'comida', meal: { desc: 'Iogurte grego, 40 g aveia, 1 colher manteiga de amendoim', p: 20, kcal: 340, c: 30, f: 9 } },
       { t: '19:30', title: 'Jantar: salmão do prep', cat: 'comida', meal: MD.jantarSalmao },
       { t: '21:00', end: '21:20', title: 'Preparar sábado', cat: 'prep' },
       { t: '21:20', title: 'Ceia', cat: 'comida', meal: M.ceia },
@@ -617,15 +613,15 @@ const daysDez: Day[] = [
     sleep: { bed: '22:30', wake: '07:00' }, kcalTarget: 2400, water: '3 L (1,5 L no turno)',
     timeline: [
       { t: '06:15', title: 'Acordar (8h15 de sono), água', cat: 'sono' },
-      { t: '06:25', title: 'Cozinhar e comer o pequeno-almoço', cat: 'comida', meal: { desc: '4 ovos, 1 bagel (de proteína se houver), ½ abacate, 1 fruta, 5 g creatina', p: 33, kcal: 750 } },
+      { t: '06:25', title: 'Cozinhar e comer o pequeno-almoço', cat: 'comida', meal: { desc: '4 ovos, 1 bagel (de proteína se houver), ½ abacate, 1 fruta, 5 g creatina', p: 33, kcal: 750, c: 76, f: 35 } },
       { t: '06:55', title: 'Mala térmica com gelo, mochila e garrafa', cat: 'prep' },
       { t: '07:10', end: '07:50', title: 'Carro: áudio do exame ou podcast', cat: 'portugal' },
       { t: '08:00', end: '20:00', title: 'Turno — beber 1,5 L de água', cat: 'turno' },
-      { t: '11:00', approx: true, title: 'Refeição', cat: 'comida', meal: { desc: 'Caixa do prep: 180 g frango, 100 g arroz, legumes', p: 45, kcal: 650 } },
+      { t: '11:00', approx: true, title: 'Refeição', cat: 'comida', meal: { desc: 'Caixa do prep: 180 g frango, 100 g arroz, legumes', p: 45, kcal: 650, c: 84, f: 5 } },
       { t: '14:30', approx: true, title: 'Refeição', cat: 'comida', meal: M.wrap },
-      { t: '17:30', approx: true, title: 'Refeição', cat: 'comida', meal: { desc: '200 g skyr, 1 fruta, 25 g frutos secos', p: 25, kcal: 360 } },
+      { t: '17:30', approx: true, title: 'Refeição', cat: 'comida', meal: { desc: '200 g skyr, 1 fruta, 25 g frutos secos', p: 25, kcal: 360, c: 30, f: 13 } },
       { t: '20:00', end: '20:40', title: 'Carro para casa', cat: 'prep' },
-      { t: '20:45', title: 'Jantar rápido', cat: 'comida', meal: { desc: 'Omelete de 3 ovos + 100 g claras com legumes congelados', p: 30, kcal: 330 } },
+      { t: '20:45', title: 'Jantar rápido', cat: 'comida', meal: { desc: 'Omelete de 3 ovos + 100 g claras com legumes congelados', p: 30, kcal: 330, c: 6, f: 17 } },
       { t: '21:15', end: '22:00', title: 'Livre, sem ecrãs na última meia hora', cat: 'sono' },
       { t: '22:00', title: 'Higiene, alarme 7:00', cat: 'sono' },
       { t: '22:30', title: 'Dormir', cat: 'sono' },
@@ -639,7 +635,7 @@ const daysDez: Day[] = [
   {
     id: 'dom', name: 'Domingo', short: 'Dom',
     type: 'Folga · corrida · compras e meal prep', shift: null, workout: 'corrida',
-    sleep: { bed: '21:30', wake: '04:45' }, kcalTarget: 2600, water: '3 L',
+    sleep: { bed: '21:15', wake: '04:40' }, kcalTarget: 2600, water: '3 L',
     timeline: [
       { t: '07:00', title: 'Acordar (8h30 de sono), água, 5 min sem telemóvel', cat: 'sono' },
       { t: '07:05', title: 'Pré-corrida', cat: 'comida', meal: M.bananaCafe },
@@ -647,16 +643,16 @@ const daysDez: Day[] = [
       { t: '08:20', title: 'Duche', cat: 'prep' },
       { t: '08:45', title: 'Cozinhar e comer o pequeno-almoço', cat: 'comida', meal: M.ovosCasa },
       { t: '09:30', end: '12:30', title: 'Livre, estudo do exame ou Instagram', cat: 'portugal' },
-      { t: '12:45', title: 'Almoço', cat: 'comida', meal: { desc: '180 g bife magro, 100 g arroz, salada', p: 40, kcal: 620 } },
+      { t: '12:45', title: 'Almoço', cat: 'comida', meal: { desc: '180 g bife magro, 100 g arroz, salada', p: 40, kcal: 620, c: 80, f: 12 } },
       { t: '13:30', end: '14:45', title: 'Compras da semana (Aldi)', cat: 'prep' },
       { t: '15:00', end: '17:00', title: 'Meal prep para domingo à noite, segunda, terça e quarta', cat: 'prep' },
       { t: '17:15', title: 'Lanche', cat: 'comida', meal: M.lancheSkyr },
       { t: '17:30', end: '19:30', title: 'Livre', cat: 'sono' },
-      { t: '19:30', title: 'Jantar: frango do prep', cat: 'comida', meal: { desc: '180 g frango, 300 g batata, legumes', p: 40, kcal: 480 } },
+      { t: '19:30', title: 'Jantar: frango do prep', cat: 'comida', meal: { desc: '180 g frango, 300 g batata, legumes', p: 40, kcal: 480, c: 57, f: 4 } },
       { t: '20:00', end: '20:30', title: 'Preparar segunda', cat: 'prep' },
-      { t: '20:40', title: 'Ceia', cat: 'comida', meal: M.ceia },
-      { t: '21:00', title: 'Higiene, telemóvel fora do quarto, alarme 4:45', cat: 'sono' },
-      { t: '21:30', title: 'Dormir', cat: 'sono' },
+      { t: '20:30', title: 'Ceia', cat: 'comida', meal: M.ceia },
+      { t: '20:45', title: 'Higiene, telemóvel fora do quarto, alarme 4:40', cat: 'sono' },
+      { t: '21:15', title: 'Dormir', cat: 'sono' },
     ],
     prepTitle: 'Preparar para segunda', prepTomorrow: prepNoiteCedo,
   },
@@ -695,17 +691,17 @@ const mealPrepsDez: Partial<Record<DayId, MealPrep>> = {
 const transicao: Day = {
   ...daysNov[0],
   type: 'Turno 14h–22h · última noite antes do horário novo',
-  sleep: { bed: '23:00', wake: '04:45' },
+  sleep: { bed: '23:00', wake: '04:40' },
   timeline: ([
     ...daysNov[0].timeline.filter((i) => toMinutes(i.t) < toMinutes('12:00')).map((i) => (i.t === '11:30' ? { ...i, end: '12:00' } : i)),
     { t: '12:00', end: '12:40', title: 'Preparar terça já agora (oats, ovos, wrap, caixa do pós-treino, mochila)', cat: 'prep' },
     ...daysNov[0].timeline.filter((i) => toMinutes(i.t) >= toMinutes('12:45') && toMinutes(i.t) < toMinutes('22:35')),
     { t: '22:35', title: 'Ceia rápida', cat: 'comida', meal: M.ceia },
-    { t: '22:45', title: 'Higiene, telemóvel fora do quarto, alarme 4:45', cat: 'sono' },
+    { t: '22:45', title: 'Higiene, telemóvel fora do quarto, alarme 4:40', cat: 'sono' },
     { t: '23:00', title: 'Dormir (amanhã começa o turno das 6h)', cat: 'sono' },
   ] as TimelineItem[]),
   prepTitle: 'Confirmar para terça (já preparado ao meio-dia)',
-  prepTomorrow: ['Mala térmica no frigorífico e gelo no congelador', 'Mochila e roupa de trabalho prontas', 'Alarme 4:45'],
+  prepTomorrow: ['Mala térmica no frigorífico e gelo no congelador', 'Mochila e roupa de trabalho prontas', 'Alarme 4:40 (sair às 5:00)'],
 }
 function toMinutes(t: string) { const [h, m] = t.split(':').map(Number); return h * 60 + m }
 
@@ -718,6 +714,22 @@ export const schedules: Schedule[] = [
 ]
 /** Dias com um plano especial só nessa data */
 export const overrides: Record<string, Day> = { '2026-11-30': transicao }
+/** Meal prep especial numa data (substitui o do horário) */
+export const prepOverrides: Record<string, MealPrep> = {
+  '2026-11-28': {
+    title: 'Meal prep de sábado (transição para o horário novo)', window: '15:00–17:00',
+    steps: [
+      { t: '15:00', text: 'Forno a 200 °C: 1,5 kg batata e 2 tabuleiros de legumes congelados + 2 pimentos e 1 cebola às tiras', min: 38 },
+      { t: '15:10', text: '1,2 kg peito de frango temperado (sal, alho, paprika, limão) ao forno', min: 24 },
+      { t: '15:15', text: 'Cozer 500 g arroz', min: 15 },
+      { t: '15:20', text: 'Chili: 500–600 g carne picada magra, cebola, alho, feijão, 2 latas de tomate, especiarias', min: 25 },
+      { t: '15:30', text: 'Cozer 8 ovos (pequenos-almoços de segunda a quinta)', min: 10 },
+      { t: '16:15', text: 'Frigorífico: jantar de hoje (frango + batata); domingo: bowl de chili, wrap, jantar frango + batata; segunda: almoço frango + arroz e wrap; terça: wrap e pós-treino chili + arroz' },
+      { t: '16:30', text: 'Congelador: 2 caixas de chili + arroz (pós-treinos de quarta e quinta) e 120 g de frango (wrap de quarta)' },
+      { t: '16:45', text: 'Limpeza. Segunda de manhã: passar o salmão do congelador para o frigorífico (jantar de terça)' },
+    ],
+  },
+}
 /** Horário atual (o mais recente) */
 export const days = daysDez
 export const mealPreps = mealPrepsDez

@@ -1,12 +1,24 @@
 import { create } from 'zustand'
-import { persist, createJSONStorage, type StateStorage } from 'zustand/middleware'
-import { get, set, del } from 'idb-keyval'
 import { profile } from '../data/plan'
 
 export type Readiness = 'baixa' | 'ok' | 'alta'
 export interface SetLog { kg: number | null; reps: number | null; done: boolean }
 export interface Adjustment { date: string; kcal: number; text: string }
 export type Theme = 'auto' | 'light' | 'dark'
+/** Refeição registada à mão ou por foto */
+export interface FoodEntry {
+  id: string
+  t: string // HH:MM
+  name: string
+  kcal: number
+  p: number
+  c: number
+  f: number
+  source: 'foto' | 'manual'
+  replaces?: string // chave da refeição planeada que substitui
+  img?: string // url da miniatura (assets)
+  note?: string
+}
 
 export interface Data {
   checks: Record<string, string[]> // data -> chaves marcadas
@@ -17,6 +29,7 @@ export interface Data {
   weights: Record<string, number>
   waists: Record<string, number>
   shopping: Record<string, string[]> // segunda da semana -> itens
+  food: Record<string, FoodEntry[]> // data -> refeições registadas
   prepTimers: Record<string, number> // chave -> termina em (ms)
   adjustments: Adjustment[]
   coachDismissed: string[]
@@ -45,18 +58,15 @@ interface Actions {
   setStartDate: (d: string) => void
   setTheme: (t: Theme) => void
   importData: (d: Partial<Data>) => void
+  addFood: (date: string, e: FoodEntry) => void
+  updateFood: (date: string, id: string, v: Partial<FoodEntry>) => void
+  removeFood: (date: string, id: string) => void
 }
 
 export const initialData: Data = {
   checks: {}, water: {}, readiness: {}, logs: {}, runs: {}, weights: {}, waists: {},
-  shopping: {}, prepTimers: {}, adjustments: [], coachDismissed: [], deloadWeeks: [],
+  shopping: {}, food: {}, prepTimers: {}, adjustments: [], coachDismissed: [], deloadWeeks: [],
   startDate: profile.startDate, theme: 'auto',
-}
-
-const idbStorage: StateStorage = {
-  getItem: async (k) => (await get(k)) ?? null,
-  setItem: (k, v) => set(k, v),
-  removeItem: (k) => del(k),
 }
 
 const setOrDel = <T,>(rec: Record<string, T>, k: string, v: T | null) => {
@@ -67,7 +77,6 @@ const setOrDel = <T,>(rec: Record<string, T>, k: string, v: T | null) => {
 }
 
 export const useStore = create<Data & Actions>()(
-  persist(
     (setS) => ({
       ...initialData,
       toggleCheck: (date, key) =>
@@ -112,19 +121,10 @@ export const useStore = create<Data & Actions>()(
         setS({ theme: t })
       },
       importData: (d) => setS({ ...initialData, ...d }),
+      addFood: (date, e) => setS((s) => ({ food: { ...s.food, [date]: [...(s.food[date] ?? []), e] } })),
+      updateFood: (date, id, v) => setS((s) => ({ food: { ...s.food, [date]: (s.food[date] ?? []).map((x) => (x.id === id ? { ...x, ...v } : x)) } })),
+      removeFood: (date, id) => setS((s) => ({ food: { ...s.food, [date]: (s.food[date] ?? []).filter((x) => x.id !== id) } })),
     }),
-    {
-      name: 'coach-pedro',
-      version: 2,
-      storage: createJSONStorage(() => idbStorage),
-      migrate: (persisted, from) => {
-        const st = persisted as Data
-        // v2: início passou de segunda 9/11 para terça 10/11
-        if (from < 2 && st.startDate === '2026-11-09') st.startDate = profile.startDate
-        return st as Data & Actions
-      },
-    },
-  ),
 )
 
 export const exportData = (): Data => {

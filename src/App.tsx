@@ -5,7 +5,7 @@ import { useApplyTheme, useHydrated } from './lib/hooks'
 import DayPage from './pages/DayPage'
 import TrainingPage from './pages/TrainingPage'
 import ProgressPage from './pages/ProgressPage'
-import PrepPage from './pages/PrepPage'
+import FoodPage from './pages/FoodPage'
 import MorePage from './pages/MorePage'
 
 export default function App() {
@@ -22,8 +22,12 @@ export default function App() {
             <Route path="/treino" element={<TrainingPage />} />
             <Route path="/treino/:id" element={<TrainingPage />} />
             <Route path="/progresso" element={<ProgressPage />} />
-            <Route path="/prep" element={<PrepPage />} />
-            <Route path="/prep/:tab" element={<PrepPage />} />
+            <Route path="/comida" element={<FoodPage />} />
+            <Route path="/comida/dia/:id" element={<FoodPage />} />
+            <Route path="/comida/semana" element={<FoodPage />} />
+            <Route path="/comida/prep" element={<FoodPage />} />
+            <Route path="/comida/prep/:tab" element={<FoodPage />} />
+            <Route path="/comida/compras" element={<FoodPage />} />
             <Route path="/mais" element={<MorePage />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>

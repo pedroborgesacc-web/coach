@@ -1,4 +1,4 @@
-import { overrides, profile, schedules, type Day, type DayId, type Schedule } from '../data/plan'
+import { overrides, prepOverrides, profile, schedules, type Day, type DayId, type Schedule } from '../data/plan'
 
 export const DAY_IDS: DayId[] = ['seg', 'ter', 'qua', 'qui', 'sex', 'sab', 'dom']
 
@@ -31,7 +31,7 @@ export const scheduleFor = (date: string): Schedule =>
 /** Plano do dia `id` na data indicada (por defeito, a desta semana) */
 export const getDay = (id: DayId, date: string = dateForDay(id)): Day =>
   overrides[date] ?? scheduleFor(date).days.find((d) => d.id === id)!
-export const mealPrepFor = (id: DayId, date: string = dateForDay(id)) => scheduleFor(date).mealPreps[id]
+export const mealPrepFor = (id: DayId, date: string = dateForDay(id)) => prepOverrides[date] ?? scheduleFor(date).mealPreps[id]
 /** Segunda-feira da semana da data */
 export const weekStart = (s: string) => addDays(s, -DAY_IDS.indexOf(dayIdOf(s)))
 /** Data do dia `id` na mesma semana (seg–dom) que `ref` */
