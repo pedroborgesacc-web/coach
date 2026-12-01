@@ -1756,26 +1756,25 @@ BEGIN:VEVENT
 UID:coach-s1-ter-1900livre@coach-pedro
 DTSTAMP:20261128T000000Z
 DTSTART;TZID=America/New_York:20261201T190000
-DURATION:PT60M
+DURATION:PT120M
 RRULE:FREQ=WEEKLY;BYDAY=TU
 SUMMARY:🌙 Livre
 DESCRIPTION:
 END:VEVENT
 BEGIN:VEVENT
-UID:coach-s1-ter-2000preparar-quarta@coach-pedro
+UID:coach-s1-ter-2100preparar-quarta@coach-pedro
 DTSTAMP:20261128T000000Z
-DTSTART;TZID=America/New_York:20261201T200000
+DTSTART;TZID=America/New_York:20261201T210000
 DURATION:PT30M
 RRULE:FREQ=WEEKLY;BYDAY=TU
 SUMMARY:🎒 Preparar quarta
-DESCRIPTION:Preparar para quarta:\n• Pequeno-almoço pronto: overnight oa
- ts + 2 ovos cozidos (comes ao chegar\, às 5:45)\n• Creatina 5 g já mis
- turada nos oats\n• Wrap embrulhado em alumínio (10:00)\n• Banana para
-  o pré-treino\n• Caixa do pós-treino (do meal prep)\n• Tudo na mala 
- térmica no frigorífico\; gelo no congelador\n• Mochila: roupa de trein
- o\, toalha\, chinelos\, desodorizante\, auscultadores\, carregador\n• Ro
- upa de trabalho pronta a vestir e garrafa cheia\n• Chaves\, carteira e t
- elemóvel a carregar junto à porta
+DESCRIPTION:Preparar para quarta:\n• Mala térmica: wrap (16:30)\, caixa 
+ do jantar no turno (19:30)\, banana e caixa do pós-treino (12:00)\n• Ce
+ ia para levar\, se dormires em casa da namorada (cottage + tangerina)\n•
+  Mochila: roupa de treino\, roupa de trabalho\, toalha\, chinelos\, desodo
+ rizante\, carregador\n• Se dormires em casa dela: pequeno-almoço de qui
+ nta (oats + 2 ovos) e roupa de trabalho de quinta\n• Garrafa cheia\; cha
+ ves e telemóvel a carregar
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Preparar quarta
@@ -1783,21 +1782,21 @@ TRIGGER:PT0M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:coach-s1-ter-2030ceia@coach-pedro
+UID:coach-s1-ter-2145ceia@coach-pedro
 DTSTAMP:20261128T000000Z
-DTSTART;TZID=America/New_York:20261201T203000
+DTSTART;TZID=America/New_York:20261201T214500
 DURATION:PT15M
 RRULE:FREQ=WEEKLY;BYDAY=TU
 SUMMARY:🍽️ Ceia
 DESCRIPTION:200 g cottage com 1 tangerina\n25 g proteína · ≈ 240 kcal
 END:VEVENT
 BEGIN:VEVENT
-UID:coach-s1-ter-2045higiene-telemo-vel-fora-do-quarto-alarme@coach-pedro
+UID:coach-s1-ter-2200higiene-telemo-vel-fora-do-quarto-alarme@coach-pedro
 DTSTAMP:20261128T000000Z
-DTSTART;TZID=America/New_York:20261201T204500
+DTSTART;TZID=America/New_York:20261201T220000
 DURATION:PT30M
 RRULE:FREQ=WEEKLY;BYDAY=TU
-SUMMARY:🌙 Higiene\, telemóvel fora do quarto\, alarme 4:40
+SUMMARY:🌙 Higiene\, telemóvel fora do quarto\, alarme 7:30
 DESCRIPTION:
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -1806,86 +1805,67 @@ TRIGGER:PT0M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:coach-s1-ter-2115dormir@coach-pedro
+UID:coach-s1-ter-2230dormir@coach-pedro
 DTSTAMP:20261128T000000Z
-DTSTART;TZID=America/New_York:20261201T211500
-DURATION:PT445M
+DTSTART;TZID=America/New_York:20261201T223000
+DURATION:PT540M
 RRULE:FREQ=WEEKLY;BYDAY=TU
 SUMMARY:🌙 Dormir
-DESCRIPTION:21:15 → 04:40
+DESCRIPTION:22:30 → 07:30
 END:VEVENT
 BEGIN:VEVENT
-UID:coach-s1-qua-0440acordar-a-gua-dentes-e-vestir-roupa-ja-p@coach-pedro
+UID:coach-s1-qua-0730acordar-a-gua-5-min-sem-telemo-vel-pesar@coach-pedro
 DTSTAMP:20261128T000000Z
-DTSTART;TZID=America/New_York:20261202T044000
+DTSTART;TZID=America/New_York:20261202T073000
 DURATION:PT15M
 RRULE:FREQ=WEEKLY;BYDAY=WE
-SUMMARY:🌙 Acordar\, água\, dentes e vestir (roupa já preparada)
+SUMMARY:🌙 Acordar\, água\, 5 min sem telemóvel\; pesar em jejum
 DESCRIPTION:
 END:VEVENT
 BEGIN:VEVENT
-UID:coach-s1-qua-0455mala-te-rmica-do-frigori-fico-mochila-e-@coach-pedro
+UID:coach-s1-qua-0745cozinhar-e-comer-o-pequeno-almoc-o@coach-pedro
 DTSTAMP:20261128T000000Z
-DTSTART;TZID=America/New_York:20261202T045500
-DURATION:PT5M
+DTSTART;TZID=America/New_York:20261202T074500
+DURATION:PT30M
 RRULE:FREQ=WEEKLY;BYDAY=WE
-SUMMARY:🎒 Mala térmica do frigorífico\, mochila e garrafa (tudo pronto
-  da véspera)
-DESCRIPTION:
+SUMMARY:🍽️ Cozinhar e comer o pequeno-almoço
+DESCRIPTION:3 ovos\, 100 g claras\, 1 bagel (de proteína se houver)\, ½ a
+ bacate\, 1 fruta\, 5 g creatina\n38 g proteína · ≈ 730 kcal
 END:VEVENT
 BEGIN:VEVENT
-UID:coach-s1-qua-0500carro-chamadas-para-portugal-10h-10h45-e@coach-pedro
+UID:coach-s1-qua-0815mala-te-rmica-mochila-roupa-de-treino-e-@coach-pedro
 DTSTAMP:20261128T000000Z
-DTSTART;TZID=America/New_York:20261202T050000
-DURATION:PT45M
-RRULE:FREQ=WEEKLY;BYDAY=WE
-SUMMARY:🇵🇹 Carro: chamadas para Portugal (10h–10h45 em Lisboa) ou 
- áudio do exame
-DESCRIPTION:
-END:VEVENT
-BEGIN:VEVENT
-UID:coach-s1-qua-0545pequeno-almoc-o-ao-chegar-antes-de-abrir@coach-pedro
-DTSTAMP:20261128T000000Z
-DTSTART;TZID=America/New_York:20261202T054500
+DTSTART;TZID=America/New_York:20261202T081500
 DURATION:PT15M
 RRULE:FREQ=WEEKLY;BYDAY=WE
-SUMMARY:🍽️ Pequeno-almoço ao chegar\, antes de abrir
-DESCRIPTION:Overnight oats (200 g skyr\, 1 scoop proteína\, 50 g aveia\, 
- ½ banana)\, 2 ovos cozidos\, 5 g creatina\n50 g proteína · ≈ 620 kcal
-END:VEVENT
-BEGIN:VEVENT
-UID:coach-s1-qua-0600turno-no-gymage-beber-1-l-de-a-gua@coach-pedro
-DTSTAMP:20261128T000000Z
-DTSTART;TZID=America/New_York:20261202T060000
-DURATION:PT480M
-RRULE:FREQ=WEEKLY;BYDAY=WE
-SUMMARY:💼 Turno no Gymage — beber 1 L de água
+SUMMARY:🎒 Mala térmica\, mochila (roupa de treino e de trabalho) e garr
+ afa
 DESCRIPTION:
 END:VEVENT
 BEGIN:VEVENT
-UID:coach-s1-qua-1000refeic-a-o-no-turno@coach-pedro
+UID:coach-s1-qua-0830carro-chamadas-para-portugal-13h30-14h20@coach-pedro
 DTSTAMP:20261128T000000Z
-DTSTART;TZID=America/New_York:20261202T100000
-DURATION:PT30M
+DTSTART;TZID=America/New_York:20261202T083000
+DURATION:PT50M
 RRULE:FREQ=WEEKLY;BYDAY=WE
-SUMMARY:🍽️ ~Refeição no turno
-DESCRIPTION:Wrap integral com 120 g frango\, queijo fresco e alface\n35 g p
- roteína · ≈ 420 kcal
+SUMMARY:🇵🇹 Carro: chamadas para Portugal (13h30–14h20 em Lisboa) ou
+  áudio do exame
+DESCRIPTION:
 END:VEVENT
 BEGIN:VEVENT
-UID:coach-s1-qua-1315pre-treino@coach-pedro
+UID:coach-s1-qua-0930pre-treino@coach-pedro
 DTSTAMP:20261128T000000Z
-DTSTART;TZID=America/New_York:20261202T131500
-DURATION:PT30M
+DTSTART;TZID=America/New_York:20261202T093000
+DURATION:PT15M
 RRULE:FREQ=WEEKLY;BYDAY=WE
-SUMMARY:🍽️ ~Pré-treino
+SUMMARY:🍽️ Pré-treino
 DESCRIPTION:1 banana\n1 g proteína · ≈ 105 kcal
 END:VEVENT
 BEGIN:VEVENT
-UID:coach-s1-qua-1415treino-pernas-no-gymage@coach-pedro
+UID:coach-s1-qua-0945treino-pernas-no-gymage@coach-pedro
 DTSTAMP:20261128T000000Z
-DTSTART;TZID=America/New_York:20261202T141500
-DURATION:PT65M
+DTSTART;TZID=America/New_York:20261202T094500
+DURATION:PT70M
 RRULE:FREQ=WEEKLY;BYDAY=WE
 SUMMARY:🏋️ Treino Pernas no Gymage
 DESCRIPTION:Agachamento com barra: 4 × 5–8\nPeso morto romeno: 3 × 8–
@@ -1894,106 +1874,97 @@ DESCRIPTION:Agachamento com barra: 4 × 5–8\nPeso morto romeno: 3 × 8–
  .
 END:VEVENT
 BEGIN:VEVENT
-UID:coach-s1-qua-1520caminhada-leve-10-min-sem-corrida-a-segu@coach-pedro
+UID:coach-s1-qua-1100caminhada-na-praia-sem-corrida-a-seguir-@coach-pedro
 DTSTAMP:20261128T000000Z
-DTSTART;TZID=America/New_York:20261202T152000
-DURATION:PT10M
+DTSTART;TZID=America/New_York:20261202T110000
+DURATION:PT30M
 RRULE:FREQ=WEEKLY;BYDAY=WE
-SUMMARY:🏋️ Caminhada leve 10 min (sem corrida a seguir às pernas)
+SUMMARY:🏋️ Caminhada na praia (sem corrida a seguir às pernas)
 DESCRIPTION:
 END:VEVENT
 BEGIN:VEVENT
-UID:coach-s1-qua-1540duche-e-vestir@coach-pedro
+UID:coach-s1-qua-1130duche-e-vestir@coach-pedro
 DTSTAMP:20261128T000000Z
-DTSTART;TZID=America/New_York:20261202T154000
+DTSTART;TZID=America/New_York:20261202T113000
 DURATION:PT20M
 RRULE:FREQ=WEEKLY;BYDAY=WE
 SUMMARY:🎒 Duche e vestir
 DESCRIPTION:
 END:VEVENT
 BEGIN:VEVENT
-UID:coach-s1-qua-1600almoc-o-po-s-treino-aquecido-no-staff@coach-pedro
+UID:coach-s1-qua-1200almoc-o-po-s-treino-aquecido-no-staff@coach-pedro
 DTSTAMP:20261128T000000Z
-DTSTART;TZID=America/New_York:20261202T160000
-DURATION:PT20M
+DTSTART;TZID=America/New_York:20261202T120000
+DURATION:PT30M
 RRULE:FREQ=WEEKLY;BYDAY=WE
 SUMMARY:🍽️ Almoço pós-treino\, aquecido no staff
 DESCRIPTION:Chili de carne magra com 100 g arroz e legumes\n40 g proteína 
  · ≈ 680 kcal
 END:VEVENT
 BEGIN:VEVENT
-UID:coach-s1-qua-1620carro-para-casa-a-udio-do-exame-ou-podca@coach-pedro
+UID:coach-s1-qua-1230portugal-ou-estudo-num-cafe-perto-do-gym@coach-pedro
 DTSTAMP:20261128T000000Z
-DTSTART;TZID=America/New_York:20261202T162000
-DURATION:PT45M
-RRULE:FREQ=WEEKLY;BYDAY=WE
-SUMMARY:🎒 Carro para casa: áudio do exame ou podcast
-DESCRIPTION:
-END:VEVENT
-BEGIN:VEVENT
-UID:coach-s1-qua-1715estudo-do-exame-instagram-ou-emails-de-p@coach-pedro
-DTSTAMP:20261128T000000Z
-DTSTART;TZID=America/New_York:20261202T171500
+DTSTART;TZID=America/New_York:20261202T123000
 DURATION:PT75M
 RRULE:FREQ=WEEKLY;BYDAY=WE
-SUMMARY:🇵🇹 Estudo do exame\, Instagram ou emails de Portugal
+SUMMARY:🇵🇹 Portugal ou estudo num café perto do Gymage (17h30–18h4
+ 5 em Lisboa)
 DESCRIPTION:
 END:VEVENT
 BEGIN:VEVENT
-UID:coach-s1-qua-1830jantar-beef-strips-feitos-na-hora@coach-pedro
+UID:coach-s1-qua-1400turno-no-gymage-beber-1-l-de-a-gua@coach-pedro
 DTSTAMP:20261128T000000Z
-DTSTART;TZID=America/New_York:20261202T183000
-DURATION:PT30M
+DTSTART;TZID=America/New_York:20261202T140000
+DURATION:PT480M
 RRULE:FREQ=WEEKLY;BYDAY=WE
-SUMMARY:🍽️ Jantar: beef strips feitos na hora
-DESCRIPTION:180 g beef strips na frigideira (10 min)\, 250 g batata-doce no
-  micro-ondas\, legumes\n40 g proteína · ≈ 600 kcal
-END:VEVENT
-BEGIN:VEVENT
-UID:coach-s1-qua-1900livre@coach-pedro
-DTSTAMP:20261128T000000Z
-DTSTART;TZID=America/New_York:20261202T190000
-DURATION:PT60M
-RRULE:FREQ=WEEKLY;BYDAY=WE
-SUMMARY:🌙 Livre
+SUMMARY:💼 Turno no Gymage — beber 1 L de água
 DESCRIPTION:
 END:VEVENT
 BEGIN:VEVENT
-UID:coach-s1-qua-2000preparar-quinta@coach-pedro
+UID:coach-s1-qua-1630refeic-a-o-no-turno@coach-pedro
 DTSTAMP:20261128T000000Z
-DTSTART;TZID=America/New_York:20261202T200000
+DTSTART;TZID=America/New_York:20261202T163000
 DURATION:PT30M
 RRULE:FREQ=WEEKLY;BYDAY=WE
-SUMMARY:🎒 Preparar quinta
-DESCRIPTION:Preparar para quinta:\n• Passar a caixa de chili congelada no
-  domingo para o frigorífico (pós-treino de quinta)\n• Passar o salmão
-  do congelador para o frigorífico (meal prep de quinta)\n• Pequeno-almo
- ço pronto: overnight oats (com a creatina) + 2 ovos cozidos\n• Banana p
- ara o pré-treino\n• Mala térmica no frigorífico\, gelo no congelador\
- n• Mochila com roupa de treino\; roupa de trabalho na cadeira\n• Ver o
-  que falta para as compras de quinta
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Preparar quinta
-TRIGGER:PT0M
-END:VALARM
+SUMMARY:🍽️ ~Refeição no turno
+DESCRIPTION:Wrap integral com 120 g frango\, queijo fresco e alface\n35 g p
+ roteína · ≈ 420 kcal
 END:VEVENT
 BEGIN:VEVENT
-UID:coach-s1-qua-2030ceia@coach-pedro
+UID:coach-s1-qua-1930jantar-no-turno@coach-pedro
 DTSTAMP:20261128T000000Z
-DTSTART;TZID=America/New_York:20261202T203000
-DURATION:PT15M
+DTSTART;TZID=America/New_York:20261202T193000
+DURATION:PT30M
+RRULE:FREQ=WEEKLY;BYDAY=WE
+SUMMARY:🍽️ ~Jantar no turno
+DESCRIPTION:Caixa do prep: 180 g carne ou frango\, batata ou arroz\, legume
+ s\n40 g proteína · ≈ 600 kcal
+END:VEVENT
+BEGIN:VEVENT
+UID:coach-s1-qua-2200ir-para-casa-da-namorada-15-20-min-ou-pa@coach-pedro
+DTSTAMP:20261128T000000Z
+DTSTART;TZID=America/New_York:20261202T220000
+DURATION:PT20M
+RRULE:FREQ=WEEKLY;BYDAY=WE
+SUMMARY:🎒 Ir para casa da namorada (15–20 min) ou para casa (35 min)
+DESCRIPTION:
+END:VEVENT
+BEGIN:VEVENT
+UID:coach-s1-qua-2220ceia@coach-pedro
+DTSTAMP:20261128T000000Z
+DTSTART;TZID=America/New_York:20261202T222000
+DURATION:PT10M
 RRULE:FREQ=WEEKLY;BYDAY=WE
 SUMMARY:🍽️ Ceia
 DESCRIPTION:200 g cottage com 1 tangerina\n25 g proteína · ≈ 240 kcal
 END:VEVENT
 BEGIN:VEVENT
-UID:coach-s1-qua-2045higiene-telemo-vel-fora-do-quarto-alarme@coach-pedro
+UID:coach-s1-qua-2230higiene-alarme-5-15-em-casa-dela-4-40-se@coach-pedro
 DTSTAMP:20261128T000000Z
-DTSTART;TZID=America/New_York:20261202T204500
-DURATION:PT30M
+DTSTART;TZID=America/New_York:20261202T223000
+DURATION:PT15M
 RRULE:FREQ=WEEKLY;BYDAY=WE
-SUMMARY:🌙 Higiene\, telemóvel fora do quarto\, alarme 4:40
+SUMMARY:🌙 Higiene\, alarme 5:15 em casa dela (4:40 se fores para casa)
 DESCRIPTION:
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -2002,18 +1973,18 @@ TRIGGER:PT0M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:coach-s1-qua-2115dormir@coach-pedro
+UID:coach-s1-qua-2245dormir@coach-pedro
 DTSTAMP:20261128T000000Z
-DTSTART;TZID=America/New_York:20261202T211500
-DURATION:PT445M
+DTSTART;TZID=America/New_York:20261202T224500
+DURATION:PT390M
 RRULE:FREQ=WEEKLY;BYDAY=WE
 SUMMARY:🌙 Dormir
-DESCRIPTION:21:15 → 04:40
+DESCRIPTION:22:45 → 05:15
 END:VEVENT
 BEGIN:VEVENT
 UID:coach-s1-qua-pesar@coach-pedro
 DTSTAMP:20261128T000000Z
-DTSTART;TZID=America/New_York:20261202T044500
+DTSTART;TZID=America/New_York:20261202T073500
 DURATION:PT5M
 RRULE:FREQ=WEEKLY;BYDAY=WE
 SUMMARY:⚖️ Pesar em jejum
