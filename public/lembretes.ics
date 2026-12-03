@@ -917,11 +917,11 @@ DTSTART;TZID=America/New_York:20261113T081500
 DURATION:PT70M
 RRULE:FREQ=WEEKLY;BYDAY=FR;UNTIL=20261201T045959Z
 SUMMARY:🏋️ Treino Upper no Gymage
-DESCRIPTION:Supino plano com barra: 4 × 5–8\nChin-ups: 3 × 6–10\nRema
- da no cabo sentado: 3 × 10–12\nFlexões com pés elevados: 3 × até 2 
- antes da falha\nElevações laterais no cabo: 3 × 12–15\nCurl inclinado
- : 3 × 10–12\nTríceps por cima da cabeça: 3 × 10–12\nRegista as sé
- ries na app.
+DESCRIPTION:Chest press na máquina: 4 × 8–12\nChin-ups: 3 × 6–10\nRe
+ mada no cabo sentado: 3 × 10–12\nFlexões com pés elevados: 3 × até 
+ 2 antes da falha\nElevações laterais no cabo: 3 × 12–15\nCurl inclina
+ do: 3 × 10–12\nTríceps por cima da cabeça: 3 × 10–12\nRegista as s
+ éries na app.
 END:VEVENT
 BEGIN:VEVENT
 UID:coach-s0-sex-0925duche-e-vestir@coach-pedro
@@ -2059,11 +2059,11 @@ DTSTART;TZID=America/New_York:20261203T101500
 DURATION:PT65M
 RRULE:FREQ=WEEKLY;BYDAY=TH
 SUMMARY:🏋️ Treino Upper no Gymage
-DESCRIPTION:Supino plano com barra: 4 × 5–8\nChin-ups: 3 × 6–10\nRema
- da no cabo sentado: 3 × 10–12\nFlexões com pés elevados: 3 × até 2 
- antes da falha\nElevações laterais no cabo: 3 × 12–15\nCurl inclinado
- : 3 × 10–12\nTríceps por cima da cabeça: 3 × 10–12\nRegista as sé
- ries na app.
+DESCRIPTION:Chest press na máquina: 4 × 8–12\nChin-ups: 3 × 6–10\nRe
+ mada no cabo sentado: 3 × 10–12\nFlexões com pés elevados: 3 × até 
+ 2 antes da falha\nElevações laterais no cabo: 3 × 12–15\nCurl inclina
+ do: 3 × 10–12\nTríceps por cima da cabeça: 3 × 10–12\nRegista as s
+ éries na app.
 END:VEVENT
 BEGIN:VEVENT
 UID:coach-s1-qui-1120cardio-zona-2-20-min-passadeira-inclinad@coach-pedro

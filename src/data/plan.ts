@@ -312,9 +312,9 @@ export const workouts: Record<WorkoutId, Workout> = {
   push: {
     id: 'push', name: 'Push',
     exercises: [
-      { id: 'supino-inclinado-halteres', name: 'Supino inclinado com halteres', sets: 4, repMin: 6, repMax: 10, main: true, inc: 2, chart: true },
-      { id: 'dips', name: 'Dips', sets: 3, repMin: 8, repMax: 12, main: true, inc: 2.5, bodyweight: true, note: 'Com peso a partir de 12 reps', chart: true },
-      { id: 'press-ombros', name: 'Press de ombros sentado', sets: 3, repMin: 8, repMax: 10, main: true, inc: 2, chart: true },
+      { id: 'supino-inclinado-halteres', name: 'Supino inclinado com halteres', sets: 4, repMin: 6, repMax: 10, main: true, inc: 2, chart: true, note: 'Pega neutra, cotovelos junto ao corpo. Se doer o ombro: chest press na máquina' },
+      { id: 'dips', name: 'Dips', sets: 3, repMin: 8, repMax: 12, main: true, inc: 2.5, bodyweight: true, note: 'Só se não doer o ombro; senão, faz mais extensão de tríceps no cabo', chart: true },
+      { id: 'press-ombros', name: 'Press de ombros sentado', sets: 3, repMin: 8, repMax: 10, main: true, inc: 2, chart: true, note: 'Se doer o ombro: troca por elevações laterais leves' },
       { id: 'crucifixo-cabo', name: 'Crucifixo no cabo', sets: 3, repMin: 12, repMax: 15, main: false, inc: 1 },
       { id: 'elevacoes-laterais', name: 'Elevações laterais', sets: 4, repMin: 12, repMax: 20, main: false, inc: 1 },
       { id: 'triceps-cabo', name: 'Extensão de tríceps no cabo', sets: 3, repMin: 10, repMax: 15, main: false, inc: 1 },
@@ -350,7 +350,7 @@ export const workouts: Record<WorkoutId, Workout> = {
   upper: {
     id: 'upper', name: 'Upper',
     exercises: [
-      { id: 'supino-plano', name: 'Supino plano com barra', sets: 4, repMin: 5, repMax: 8, main: true, inc: 2.5, chart: true },
+      { id: 'chest-press-maquina', name: 'Chest press na máquina', sets: 4, repMin: 8, repMax: 12, main: true, inc: 2.5, chart: true, note: 'Em vez do supino com barra (dor no ombro). 100 lb ≈ 45 kg' },
       { id: 'chin-ups', name: 'Chin-ups', sets: 3, repMin: 6, repMax: 10, main: true, inc: 2.5, bodyweight: true },
       { id: 'remada-cabo', name: 'Remada no cabo sentado', sets: 3, repMin: 10, repMax: 12, main: false, inc: 2 },
       { id: 'flexoes-pes-elevados', name: 'Flexões com pés elevados', sets: 3, repMin: 0, repMax: 0, unit: 'amrap', main: false, inc: 0, bodyweight: true, note: 'Até 2 reps antes da falha' },
